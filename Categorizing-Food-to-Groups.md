@@ -7,25 +7,15 @@ Food classification into groups is done through item tags. Each food group has a
 > [!NOTE]
 > If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags. Tags are still used as a fallback for any food that doesn't have a value.
 
-## Special Tags
+## File Structure
 
-### `diet:ingredients`
+Tag files are `.json` files located in the `data/diet/tags/items/` folder of a datapack. For help creating a datapack, see [Using Datapacks](Home#using-datapacks).
 
-Adding items to this tag prevents the item from contributing its food groups as a crafting component of other items. This is useful for adding foods that may have food groups themselves but should not contribute to any other item's food groups, such as condiments or seasoning that conceptually do not add enough to a food item to also add its food groups.
-
-Note that this tag is only relevant if A Balanced Diet's default value generator is turned on with the `generateGroupsForEmptyItems` option in the server config (enabled by default). Otherwise, food groups rely solely on the item's tagging information rather than its crafting components.
-
-### `diet:special_food`
-
-Adding items to this tag forcibly adds food groups to the item regardless of whether it is considered edible or not. This is useful for items like cakes that are essentially blocks that proxy food items only when placed and interacted with. The cake itself is not edible but it should still provide information about its food groups, so it should be placed in this tag in addition to its food group tags in order to provide that information. The tooltip for such foods will only display its food groups and not the value provided (since such information cannot be obtained directly from the item itself).
+The file name must match the ID of the food group. For example, you would add items to the `fruits` food group with the `data/diet/tags/items/fruits.json` file. Food group tag files should always be part of the `diet` namespace folder, even if other files in the datapack use a different namespace.
 
 ## Example
 
-To change tags, you'll need to create a datapack see [Creating a Data Pack](Home#creating-a-data-pack) for the steps on how to do that. Once that's complete, you'll need to create a few nested folders. Inside your `data` folder, create a folder called `diet`, then another folder in `diet` called `tags`, then another in `tags` called `items`.
-
-Inside this folder, which should be at `[datapack-root]/data/diet/tags/items`, you'll need to create a tag file. Create a new file named after your group's name. If you're adding to a group called `fruits`, name it `fruits.json`
-
-In that file, copy this text:
+In the file you've created, copy this text:
 
 ```json
 {
@@ -65,3 +55,16 @@ If you want to **remove** items from a tag, Forge provides an additional `remove
 ```
 
 You can verify that you've properly added the item to the group by looking at the item's tooltip, where it will list the food groups it belongs to.
+
+
+## Special Tags
+
+### `diet:ingredients`
+
+Adding items to this tag prevents the item from contributing its food groups as a crafting component of other items. This is useful for adding foods that may have food groups themselves but should not contribute to any other item's food groups, such as condiments or seasoning that conceptually do not add enough to a food item to also add its food groups.
+
+Note that this tag is only relevant if A Balanced Diet's default value generator is turned on with the `generateGroupsForEmptyItems` option in the server config (enabled by default). Otherwise, food groups rely solely on the item's tagging information rather than its crafting components.
+
+### `diet:special_food`
+
+Adding items to this tag forcibly adds food groups to the item regardless of whether it is considered edible or not. This is useful for items like cakes that are essentially blocks that proxy food items only when placed and interacted with. The cake itself is not edible but it should still provide information about its food groups, so it should be placed in this tag in addition to its food group tags in order to provide that information. The tooltip for such foods will only display its food groups and not the value provided (since such information cannot be obtained directly from the item itself).
