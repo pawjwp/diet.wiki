@@ -1,37 +1,78 @@
-A tutorial on how to customize suites of food groups and diet effects.
+This page explains how to create and customize diet suites and their effects.
 
 ## Overview
 
-Diet suites are a collection of food groups and effects that are applied to the player based on the values of those food groups. A player can only have one existing diet suite at a time, but an instance can have as many diet suites as it needs. Suites exist on a per-player basis and players can have a different suite than another.
+Diet suites are collections of food groups and effects. The effects get applied to a player based on the value of their food groups. Players can only have one diet suite at a time, but an instance can have as many diet suites as it needs. Suites exist on a per-player basis so players can have a different suite than another (see [Switching Suites](#switching-suites)).
 
-Suites are divided into two major components: food groups and effects. Effects are further divided into three major components: status effects, attribute modifiers, and conditions.
+Suites are divided into food groups and effects. Effects are further divided into conditions, attribute modifiers, and status effects (called potion effects in game).
 
 ## Directory
 
-The file should be a `.json` file located in the `~/data/(namespace)/diet/suites/` folder of the datapack.
+Diet suites are defined as `.json` files located in the `data/[namespace]/diet/suites/` folder of the datapack.
 
-The file name is the `identifier` used for the suite. An `identifier` can be anything that is lowercased with no special characters. If customizing or replacing the default suite, the file should be named `builtin.json`.
+The file name is the suite's ID. An ID can be any lowercase string with no special characters. To customize or replace the default diet suite, name the file `builtin.json`. The default suite can be changed with the server config's `defaultSuite` option.
 
 > [!NOTE]
-> The `(namespace)` field should be replaced by the namespace chosen for this portion of the datapack. If this is a part of a mod, the namespace is usually the mod ID. If this is part of a user-defined datapack, then the namespace can be anything that is lowercased with no special characters.
+> `[namespace]` should be replaced by the namespace chosen for this portion of the datapack. If this is part of a mod, the namespace is usually the mod ID. If this is part of a user-defined datapack, the namespace can be any lowercase string with no special characters.
 
-## Syntax
+## Fields
 
-The structure of the `.json` file for the suite configuration consists of a top-level JSON object that holds three potential fields.
+The suite's `.json` file includes a top-level JSON object that holds three potential fields.
 
-| Field     | Type     | Default | Required | Description                                                                                                  |
-|-----------|----------|---------|----------|--------------------------------------------------------------------------------------------------------------|
-| `replace` | boolean  | `false` | `false`  | If true, the file will override pre-existing suites of the same name instead of adding the arrays together. |
-| `groups`  | string[] | `[]`    | `false`  | An array of food group `name` entries as defined by [Customizing Food Groups](Customizing-Food-Groups).      |
-| `effects` | object[] | `[]`    | `false`  | An array of effects to apply to the player as defined by [Customizing Effects](#customizing-effects).        |
+| Field     | Type     | Default | Required | Description                                                                                      |
+|-----------|----------|---------|----------|--------------------------------------------------------------------------------------------------|
+| `replace` | boolean  | `false` | No       | If true, the file will override suites of the same ID instead of adding them together.           |
+| `groups`  | string[] | `[]`    | No       | An array of food group IDs (see [Customizing Food Groups](Customizing-Food-Groups)).             |
+| `effects` | object[] | `[]`    | No       | An array of effects to apply to the player (see [Customizing Effects](#customizing-effects)).    |
 
 ## Customizing Effects
 
-Dietary effects are custom status effects or attribute modifiers applied to players when certain conditions are met. Each effect entry is divided into three different components: attribute modifiers, status effects, and conditions. Effects can have multiple attribute modifiers, status effects, and conditions tied to a single entry.
+Dietary effects are attribute modifiers or status effects applied to players when certain conditions are met. Each effect entry is divided into three components: conditions, attribute modifiers, and status effects. Effects can have multiple conditions, attribute modifiers, and status effects tied to a single entry.
+
+> [!WARNING]
+> Each effect needs at least one condition and at least one attribute modifier, status effect, or notification. If any effect is missing these, the whole suite file will fail to load and print an error to the log.
+
+### Conditions
+
+A condition is an entry defining a test that needs to pass in order to activate the corresponding effect. There can be multiple conditions for a single effect, and all conditions must pass in order to activate the effect.
+
+```json
+{
+  "effects": [
+    {
+      "conditions": [
+        {
+          "groups": ["sugars", "proteins"],
+          "match": "all",
+          "above": 0.8,
+          "below": 1.0
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Fields
+
+| Field    | Type     | Default | Required | Description                                                                                                  |
+|----------|----------|---------|----------|--------------------------------------------------------------------------------------------------------------|
+| `groups` | string[] | `[]`    | No       | The IDs of the food groups that this condition tests against (see [Customizing Food Groups](Customizing-Food-Groups)). |
+| `above`  | decimal  | `0.0`   | No       | A decimal value between `0.0` and `1.0` that indicates the lower bound that the value must be at or above.   |
+| `below`  | decimal  | `1.0`   | No       | A decimal value between `0.0` and `1.0` that indicates the upper bound that the value must be at or below.   |
+| `match`  | string   | `"any"` | No       | The match method used for the condition testing.                                                             |
+
+Possible `match` values:
+- `"all"` - Condition passes if all the groups meet the threshold.
+- `"any"` - Condition passes if any of the groups meet the threshold.
+- `"average"` - Condition passes if the average value of the groups meets the threshold.
+- `"none"` - Condition passes if none of the groups meet the threshold.
+- `"every"` - Condition passes if at least one group meets the threshold. In addition, each group past the first that meets the threshold adds the `increment` of every attribute modifier and status effect in the entry.
+  - Example: If three groups pass an `"every"` test, then a Strength I status effect (`power` of `0`, default `increment` of `1`) becomes Strength III.
 
 ### Attribute Modifiers
 
-An attribute modifier represents a direct modifier to an entity attribute.
+An attribute modifier represents a direct modifier to an entity attribute. For more information on attributes, see [the attributes page](https://minecraft.wiki/w/Attribute) on the Minecraft Wiki.
 
 ```json
 {
@@ -51,11 +92,12 @@ An attribute modifier represents a direct modifier to an entity attribute.
 
 #### Fields
 
-| Field       | Type    | Default | Required | Description                                                                    |
-|-------------|---------|---------|----------|--------------------------------------------------------------------------------|
-| `name`      | string  |         | `true`   | The namespaced registry name of the entity attribute to apply this entry on.  |
-| `operation` | string  | `"add"` | `false`  | The type of operation to perform on the entity attribute.                      |
-| `amount`    | decimal | `1.0`   | `false`  | The amount to use for the operation on the attribute modifier.                 |
+| Field       | Type    | Default          | Required | Description                                                                                                     |
+|-------------|---------|------------------|----------|-----------------------------------------------------------------------------------------------------------------|
+| `name`      | string  | —                | Yes      | The namespaced registry name of the entity attribute to apply this entry on.                                    |
+| `operation` | string  | `"add"`          | No       | The type of operation to perform on the entity attribute.                                                       |
+| `amount`    | decimal | `1.0`            | No       | The amount to use for the operation on the attribute modifier.                                                  |
+| `increment` | decimal | Same as `amount` | No       | The amount added for each additional group that passes an [`"every"` condition](#conditions) beyond the first.  |
 
 Possible `operation` values:
 - `"multiply_total"` - Increment the attribute by (value * amount)
@@ -84,7 +126,7 @@ A status effect represents a status effect applied to an entity.
       "status_effects": [
         {
           "name": "minecraft:hunger",
-          "power": 3
+          "power": 2
         }
       ]
     }
@@ -94,48 +136,11 @@ A status effect represents a status effect applied to an entity.
 
 #### Fields
 
-| Field   | Type    | Default | Required | Description                                                          |
-|---------|---------|---------|----------|----------------------------------------------------------------------|
-| `name`  | string  |         | `true`   | The namespaced registry name of the potion effect to apply.          |
-| `power` | integer | `0`     | `false`  | The integer amount representing the strength of the potion effect.  |
-
-### Conditions
-
-A condition is an entry defining a test that needs to pass in order to activate the corresponding effect. There can be multiple conditions for a single effect, and all conditions must pass in order to activate the effect.
-
-```json
-{
-  "effects": [
-    {
-      "conditions": [
-        {
-          "groups": ["sugars", "proteins"],
-          "match": "all",
-          "above": 0.8,
-          "below": 1.0
-        }
-      ]
-    }
-  ]
-}
-```
-
-#### Fields
-
-| Field    | Type     | Default | Required | Description                                                                                                                                     |
-|----------|----------|---------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| `groups` | string[] | `[]`    | `false`  | A list of groups that this condition is testing against. The names correspond to the names given to the groups in the `diet-groups.toml` configuration. |
-| `above`  | decimal  | `0.0`   | `false`  | A decimal value between `0.0` and `1.0` that indicates the lower bound that the value must be at or above.                                      |
-| `below`  | decimal  | `1.0`   | `false`  | A decimal value between `0.0` and `1.0` that indicates the upper bound that the value must be at or below.                                      |
-| `match`  | string   | `"any"` | `false`  | The match method used for the condition testing.                                                                                                |
-
-Possible `match` values:
-- `"all"` - Condition passes if all the groups meet the threshold.
-- `"any"` - Condition passes if any the groups meet the threshold.
-- `"average"` - Condition passes if the average value of the groups meets the threshold.
-- `"none"` - Condition passes if none of the groups meet the threshold.
-- `"every"` - Condition passes if at least one group meets the threshold. In addition, looks for each group that passes the condition and amplifies the effect's power for each one.
-  - Example: If three groups pass an `"every"` test, then a "Strength I" potion effect becomes "Strength III"
+| Field       | Type    | Default | Required | Description                                                                                                    |
+|-------------|---------|---------|----------|----------------------------------------------------------------------------------------------------------------|
+| `name`      | string  | —       | Yes      | The namespaced registry name of the status effect to apply.                                                    |
+| `power`     | integer | `0`     | No       | The strength of the status effect, where `0` is level I, `1` is level II, and so on.                           |
+| `increment` | integer | `1`     | No       | The power added for each additional group that passes an [`"every"` condition](#conditions) beyond the first.  |
 
 ## Example
 
@@ -171,7 +176,7 @@ Possible `match` values:
       "status_effects": [
         {
           "name": "minecraft:hunger",
-          "power": 3
+          "power": 2
         }
       ],
       "conditions": [
@@ -187,9 +192,9 @@ Possible `match` values:
 }
 ```
 
-This configuration will grant `2.0` additional `max_health` when `all` the `proteins`, `vegetables`, `grains`, and `fruits` food groups are above 80% (`0.8`) and below or equal to 100% (`1.0`).
-
-In addition, there is an additional effect that grants `hunger` at power `3` when `sugars` is above 80% (`0.8`) and below or equal to 100% (`1.0`).
+This file specifies these effects for the diet suite:
+- `2.0` additional `max_health` when `all` the `proteins`, `vegetables`, `grains`, and `fruits` food groups are above 80% (`0.8`) and below or equal to 100% (`1.0`)
+- `hunger` at power `2` (Hunger III) when `sugars` is above 80% (`0.8`) and below or equal to 100% (`1.0`)
 
 ## Built-in Diet Suite
 
@@ -227,6 +232,13 @@ This is the built-in diet suite that is configured by default, aptly named `buil
           "amount": 0.1
         }
       ],
+      "notification": {
+        "notification_id": "all_80_100",
+        "notification_sets": ["all_positive", "positive"],
+        "message": "notification.diet.all_80_100",
+        "trigger": "enter",
+        "default_frequency": "once"
+      },
       "conditions": [
         {
           "groups": ["proteins", "fruits", "vegetables", "grains"],
@@ -261,7 +273,15 @@ This is the built-in diet suite that is configured by default, aptly named `buil
           "above": 0.8,
           "below": 1.0
         }
-      ]
+      ],
+      "notification": {
+        "notification_id": "any_80_100",
+        "notification_sets": ["any_positive", "positive"],
+        "message": "notification.diet.any_80_100",
+        "trigger": "enter",
+        "default_frequency": "once"
+      },
+      "quality": "#00FF00"
     },
     {
       "attributes": [
@@ -284,7 +304,15 @@ This is the built-in diet suite that is configured by default, aptly named `buil
           "above": 0.8,
           "below": 1.0
         }
-      ]
+      ],
+      "notification": {
+        "notification_id": "sugars_80_100",
+        "notification_sets": ["sugars_negative", "negative"],
+        "message": "notification.diet.sugars_80_100",
+        "trigger": "enter",
+        "default_frequency": "always"
+      },
+      "quality": "#FF0000"
     }
   ]
 }

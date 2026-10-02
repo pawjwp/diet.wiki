@@ -1,8 +1,11 @@
-Food classification into groups is done through item tags.
+This page explains how to assign foods to food groups using item tags.
 
-Please see the general overview of the tag system at [the Minecraft wiki](https://minecraft.wiki/w/Tag).
+## Overview
 
-The tags follow the format `diet:[group name]`.
+Food classification into groups is done through item tags. Each food group has an item tag named `diet:[group-name]`, and any item in that tag belongs to that food group. For a general overview of the tag system, see [the tags page](https://minecraft.wiki/w/Tag) on the Minecraft Wiki.
+
+> [!NOTE]
+> If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags. Tags are still used as a fallback for any food that doesn't have a value.
 
 ## Special Tags
 
@@ -10,38 +13,19 @@ The tags follow the format `diet:[group name]`.
 
 Adding items to this tag prevents the item from contributing its food groups as a crafting component of other items. This is useful for adding foods that may have food groups themselves but should not contribute to any other item's food groups, such as condiments or seasoning that conceptually do not add enough to a food item to also add its food groups.
 
-Note that this tag is only useful if Diet's default value generator is turned on in the configuration options. Otherwise, food groups rely solely on the item's tagging information rather than its crafting components.
+Note that this tag is only relevant if A Balanced Diet's default value generator is turned on with the `generateGroupsForEmptyItems` option in the server config (enabled by default). Otherwise, food groups rely solely on the item's tagging information rather than its crafting components.
 
 ### `diet:special_food`
 
 Adding items to this tag forcibly adds food groups to the item regardless of whether it is considered edible or not. This is useful for items like cakes that are essentially blocks that proxy food items only when placed and interacted with. The cake itself is not edible but it should still provide information about its food groups, so it should be placed in this tag in addition to its food group tags in order to provide that information. The tooltip for such foods will only display its food groups and not the value provided (since such information cannot be obtained directly from the item itself).
 
-## Guided Walkthrough
+## Example
 
-### Creating a data pack
+To change tags, you'll need to create a datapack see [Creating a Data Pack](Home#creating-a-data-pack) for the steps on how to do that. Once that's complete, you'll need to create a few nested folders. Inside your `data` folder, create a folder called `diet`, then another folder in `diet` called `tags`, then another in `tags` called `items`.
 
-In order to begin, we'll need to create a data pack first of all. Navigate to the world save in your Minecraft root folder, probably at `.minecraft/saves/(world-name)` and then navigate to the datapacks folder (or create one if it's not already there). If you're not using any data packs, this folder will be empty. Create a new folder for your data pack, call it anything you want. Then go into that folder, so you should be in `.minecraft/saves/(world-name)/datapacks/(datapack-name)`.
+Inside this folder, which should be at `[datapack-root]/data/diet/tags/items`, you'll need to create a tag file. Create a new file named after your group's name. If you're adding to a group called `fruits`, name it `fruits.json`
 
-Once you're inside, create a `pack.mcmeta` file, named exactly like that. Open the file and fill it with this:
-
-```json
-{
-  "pack": {
-    "pack_format": 6,
-    "description": "put a description here, or not"
-  }
-}
-```
-
-Once you're done, save it. You should be back at the data pack's root folder at `.minecraft/saves/(world-name)/datapacks/(datapack-name)`. Now we're going to build out a few nested folders. Create a new folder in here named `data`, then another folder in `data` called `diet`, then another folder in `diet` called `tags`, then another in `tags` called `items`.
-
-By this point, you should be in the `.minecraft/saves/(world-name)/datapacks/(datapack-name)/data/diet/tags/items` folder. That's it for the folder structure.
-
-### Creating a tag file
-
-Now create a new file here called `(insert group name here).json`. If you're adding to a group called `fruits`, we would name it `fruits.json`. It's very important that the name matches the name of the group.
-
-In this file, type this:
+In that file, copy this text:
 
 ```json
 {
@@ -50,12 +34,12 @@ In this file, type this:
 }
 ```
 
-This is the basic structure for a tag file. `replace` dictates whether you're just adding tags or completely overriding tags. I recommend leaving this at `false` unless you know what you're doing. `values` is the property you're most interested in. This is where you list alllll of the items that you want to add to the group. For example, if you'd like to add an item called `"examplemod:bacon"`:
+This is the tag file. `replace` dictates whether you're just adding tags or completely overriding them. I recommend leaving this `false` unless you know what you're doing. `values` is where you list all of the items that you want to add to the group. For example, if you'd like to add an item called `"examplemod:pizza"`:
 
 ```json
 {
-  "replace": "false",
-  "values": ["examplemod:bacon"]
+  "replace": false,
+  "values": ["examplemod:pizza"]
 }
 ```
 
@@ -63,23 +47,21 @@ You can put as many values as you want here, but they must all be comma separate
 
 ```json
 {
-  "replace": "false",
-  "values": ["examplemod:bacon", "examplemod:cheese"]
+  "replace": false,
+  "values": ["examplemod:pizza", "examplemod:cheese"]
 }
 ```
 
-If you do not know the registry name of the item you want to add, you can see it in-game by using F3+H to activate advanced tooltips and hovering over the item.
+To check the registry name of an item, toggle advanced tooltips in-game using F3+H and hover over the item.
 
-If you want to **remove** items from a tag, Forge provides an additional `remove` array for the json file:
+If you want to **remove** items from a tag, Forge provides an additional `remove` array:
 
 ```json
 {
-  "replace": "false",
-  "values": ["examplemod:bacon", "examplemod:cheese"],
+  "replace": false,
+  "values": ["examplemod:pizza", "examplemod:cheese"],
   "remove": ["examplemod:fish"]
 }
 ```
 
-You can verify that you've added the item in properly by looking at the item's tooltip because the item will list the food groups they belong in.
-
-And that's it! If you have any questions or need help troubleshooting, please feel free to contact the developer directly.
+You can verify that you've properly added the item to the group by looking at the item's tooltip, where it will list the food groups it belongs to.
