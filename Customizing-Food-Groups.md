@@ -10,7 +10,7 @@ Groups are completely customizable through datapacks, allowing users complete co
 > If using the [Built-in Food Groups](#built-in-food-groups) without changes, you can skip this page and go straight to [Customizing Diet Suites](Customizing-Diet-Suites).
 
 > [!WARNING]
-> Creating a food group will not automatically make it appear in-game. Food groups need to be assigned to a diet suite (see [Customizing Diet Suites](Customizing-Diet-Suites)) first and only then will appear when a player has that particular suite of food groups.
+> Creating a food group will not automatically make it appear in-game. Food groups will only appear once assigned to a diet suite (see [Customizing Diet Suites](Customizing-Diet-Suites)) and only for players using that suite.
 
 ## Directory
 
@@ -25,15 +25,15 @@ The file name is the food group's ID, which is used to refer to the food group i
 
 The food group's `.json` file includes a top-level JSON object that holds various fields related to that food group.
 
-| Field              | Type    | Default           | Required | Description                                                                     |
-|--------------------|---------|-------------------|----------|---------------------------------------------------------------------------------|
-| `icon`             | string  | `"minecraft:air"` | No | The registry name of the item used to represent the food group.                       |
-| `color`            | string  | `"#ffffff"`       | No | The color, as an integer or hexadecimal string, used to represent the food group.     |
-| `order`            | integer | `1`               | No | The order the food groups will appear in the Diet GUI, lower numbers appear higher.   |
-| `default_value`    | decimal | `0.0`             | No | The starting value of the food group, as a percentage, between 0.0 and 1.0.           |
-| `gain_multiplier`  | decimal | `1.0`             | No | The multiplier to how much value is added to the food group when food is eaten.       |
-| `decay_multiplier` | decimal | `1.0`             | No | The multiplier to how much the food group decays when hungry.                         |
-| `beneficial`       | boolean | `true`            | No | If true, the food group is considered beneficial to have in higher amounts.           |
+| Field              | Type    | Default           | Required | Description                                                                         |
+|--------------------|---------|-------------------|----------|-------------------------------------------------------------------------------------|
+| `icon`             | string  | `"minecraft:air"` | No       | The registry name of the item used to represent the food group.                     |
+| `color`            | string  | `"#ffffff"`       | No       | The color, as an integer or hexadecimal string, used to represent the food group.   |
+| `order`            | integer | `1`               | No       | The order the food groups will appear in the Diet GUI, lower numbers appear higher. |
+| `default_value`    | decimal | `0.0`             | No       | The starting value of the food group, as a percentage, between 0.0 and 1.0.         |
+| `gain_multiplier`  | decimal | `1.0`             | No       | The multiplier to how much value is added to the food group when food is eaten.     |
+| `decay_multiplier` | decimal | `1.0`             | No       | The multiplier to how much the food group decays when hungry.                       |
+| `beneficial`       | boolean | `true`            | No       | If true, the food group is considered beneficial to have in higher amounts.         |
 
 ## Example
 
@@ -49,7 +49,7 @@ The food group's `.json` file includes a top-level JSON object that holds variou
 }
 ```
 
-This file specifies these properties for the group:
+This file specifies these properties for the food group:
 - The icon is a `minecraft:diamond` item
 - The group's color is white (`#ffffff`)
 - The order is `5`, which will make it appear after most food groups
@@ -60,7 +60,7 @@ This file specifies these properties for the group:
 
 ## Modifying a Food Group
 
-Existing food groups from other sources, such as A Balanced Diet itself, can be edited by simply creating a datapack file as shown here with the same ID. A Balanced Diet will load them in order and will replace any pre-existing food group information with newer ones that are found.
+Existing food groups from other sources, such as A Balanced Diet itself, can be edited by creating a food group file with the same ID. Only the fields listed in the new file are changed, and every other field keeps its existing value.
 
 ### Example
 
@@ -72,7 +72,7 @@ A Balanced Diet natively provides data for a `fruits` food group, which has a `d
 }
 ```
 
-This will replace the pre-existing default value with the new one of `0.5`.
+This will replace the pre-existing default value with the new one of `0.5`. However, make sure the namespace of the new `fruits.json` file is not the same as the default `diet` namespace, because that will fully overwrite the original. This will lead to an incomplete food group registration.
 
 ## Localization
 
@@ -80,7 +80,7 @@ The default food groups have built-in translations provided, but custom food gro
 
 The key is: `groups.diet.[group-name].name`.
 
-Example translation key:
+Example translation entry:
 
 ```json
 "groups.diet.grains.name": "Grains"

@@ -1,14 +1,12 @@
-This page explains how to set food group values of individual foods.
+This page explains how to set specific food group values for individual foods.
 
 ## Overview
 
-By default, A Balanced Diet determines how much each food provides based on the its hunger/saturation values and the food groups it is a part of. The food values system lets you set exactly how much each food increases each food group.
+By default, A Balanced Diet calculates how much a food increases its food groups from the food's hunger and saturation values, then splits that amount equally between every food group the food belongs to (see [Categorizing Food to Groups](Categorizing-Food-to-Groups)). For example, a fruit salad made mostly of fruit with one slice of pumpkin would increase fruits and vegetables by the same amount. Food values let you set exactly how much each food increases each of its food groups instead.
 
-This is useful to override the behavior where all groups are treated equally for determining a food's values. This means, for example, that a fruit salad made with mostly fruits and 1 slice of pumpkin would be considered equal parts fruits and vegetables.
+Because every food's values have to be set by hand, food values are disabled by default. To use them, enable the `enableDataFoodValues` option in the server config. Foods with a food value use it in place of the calculated amount, and foods without one still use their item tags.
 
-The food values system requires manually setting values for each food, which is a long and detailed process. Because of this, it's disabled by default and must be turned on by enabling the `enableDataFoodValues` option in the server config. Any food with configured food value uses it in place of the calculated value, and foods without one fall back on the item tag system.
-
-Food values can also be given to drinks and other edible items that don't restore hunger. Any item with the eating or drinking animation is a valid target. These items can only increase food groups if food values are added to them.
+Food values can also be given to drinks and other items that don't restore hunger, as long as they use the eating or drinking animation. These items only increase food groups through food values.
 
 > [!NOTE]
 > Food values are added directly to the food group and are not affected by the food group's `gain_multiplier`.
@@ -31,7 +29,7 @@ The food values `.json` file includes a top-level JSON object which holds two po
 | `replace` | boolean | `false` | No       | If true, food values from all files loaded before this one are removed. See [Load Order](#load-order). |
 | `values`  | object  | `{}`    | No       | The foods to set values for (see below).                                                               |
 
-The keys in `values` can be either an item's name (like `"minecraft:apple"`) or an item tag (like `"#examplemod:legumes"`). The value of each food object in `values` is a list of food group IDs and the amount that group increases.
+Each key in `values` is either an item's registry name (like `"minecraft:apple"`) or an item tag starting with `#` (like `"#examplemod:legumes"`). Each key's value is an object that maps food group IDs to how much that food group increases.
 
 ## Example
 

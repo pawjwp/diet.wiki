@@ -1,8 +1,8 @@
-This page explains how to create and customize diet suites and their effects.
+This page explains how to create and customize diet suites and the effects they provide.
 
 ## Overview
 
-Diet suites are collections of food groups and effects. The effects get applied to a player based on the value of their food groups. Players can only have one diet suite at a time, but an instance can have as many diet suites as it needs. Suites exist on a per-player basis so players can have a different suite than another (see [Switching Suites](#switching-suites)).
+Diet suites are collections of food groups and effects. The effects get applied to a player based on the value of their food groups. Players can only have one diet suite at a time, but an instance can have as many diet suites as it needs. Suites exist on a per-player basis so players can use different suites (see [Switching Suites](#switching-suites)).
 
 Suites are divided into food groups and effects. Effects are further divided into conditions, attribute modifiers, and status effects (called potion effects in game), and can optionally include a quality color and a notification.
 
@@ -27,7 +27,7 @@ The suite's `.json` file includes a top-level JSON object that holds three poten
 
 ## Customizing Effects
 
-Dietary effects are attribute modifiers or status effects applied to players when certain conditions are met. Each effect entry is divided into three components: conditions, attribute modifiers, and status effects. Effects can have multiple conditions, attribute modifiers, and status effects tied to a single entry. Each effect can also have an optional [quality](#quality) color and can trigger [notifications](#notifications) for the user.
+Dietary effects are attribute modifiers or status effects applied to players when certain conditions are met. A single effect entry can have multiple conditions, attribute modifiers, and status effects, along with an optional [quality](#quality) color and [notification](#notifications).
 
 > [!WARNING]
 > Each effect needs at least one condition and at least one attribute modifier, status effect, or notification. If any effect is missing these, the whole suite file will fail to load and print an error to the log.
@@ -117,7 +117,7 @@ List of vanilla Minecraft entity attribute names:
 
 ### Status Effects
 
-A status effect entry is the status effect applied to an entity.
+A status effect entry applies a status effect to the player.
 
 ```json
 {
@@ -146,7 +146,7 @@ A status effect entry is the status effect applied to an entity.
 
 The `quality` field sets a quality color, which is drawn over the relevant section of the food group's bar in the Diet GUI. This is used to show players what levels provide positive or negative effects.
 
-The color will fill the section of the bar that match its conditions. If multiple colors overlap, they are averaged with one another.
+The color will fill the sections of the bar that match its conditions. If multiple colors overlap, they are averaged with one another.
 
 ```json
 {
@@ -190,7 +190,7 @@ Quality colors are only shown when the quality view is visible. The client confi
 
 ### Notifications
 
-Notifications send a chat message to the player when the effect's conditions starts or stops. An effect can have a notification without any effects/attributes, so it sends a message without doing anything else.
+Notifications send a chat message to the player when the effect starts or stops. An effect can have a notification without any attribute modifiers or status effects, so it sends a message without doing anything else.
 
 ```json
 {
@@ -230,7 +230,7 @@ Notifications send a chat message to the player when the effect's conditions sta
 | `message`           | string   | —                                                | Yes      | The translation key of the notification's message (see [Notification Localization](#notification-localization)). |
 | `notification_sets` | string[] | `[]`                                             | No       | The IDs of each set this notification belongs to, for letting players mute multiple notifications at once.       |
 | `trigger`           | string   | `"enter"`                                        | No       | The trigger that makes the notification appear.                                                                  |
-| `default_frequency` | string   | The `notificationsDefaultFrequency` config value | No       | How many times the notification will appear (`always`, `once`, or `never`).                                      |
+| `default_frequency` | string   | The `notificationsDefaultFrequency` config value | No       | How many times the notification will appear (`"always"`, `"once"`, or `"never"`).                                |
 
 Possible `trigger` options:
 - `"enter"` - When the player enters the threshold (default)
@@ -250,13 +250,13 @@ Possible `default_frequency` options:
 
 #### Notification Localization
 
-The `message` field is a translation key, which means the message it returns is based on a resource pack's language files (see [Localization](Customizing-Food-Groups#localization)). In the message, every appearance of `%s` is replaced with the name of a food group listed in the effect's conditions. Multiple food groups will display in order but can be specifically named using `%1$s`, `%2$s`, etc. instead of `%s`.
+The `message` field is a translation key, which means the text it shows comes from a resource pack's language files (see [Localization](Customizing-Food-Groups#localization)). In the message, every appearance of `%s` is replaced with the name of a food group listed in the effect's conditions. Multiple food groups will display in order but can be specifically named using `%1$s`, `%2$s`, etc. instead of `%s`.
 
 Localization can also be applied to notifications and notification sets to give them display names for the diet notification commands and mute menu:
 - `notification.diet.id.[notification-id].name` is the name of a notification
 - `notification.diet.set.[set-id].name` is the name of a notification set
 
-Example translation keys:
+Example translation entries:
 
 ```json
 "notification.diet.sugars_80_100": "%s high: you move faster, but are hungry",

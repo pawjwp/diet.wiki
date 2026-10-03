@@ -1,11 +1,11 @@
-This page explains how to assign foods to food groups using item tags.
+This page explains how to assign foods to food groups using tags.
 
 ## Overview
 
 Food classification into groups is done through item tags. Each food group has an item tag named `diet:[group-name]`, and any item in that tag belongs to that food group. For a general overview of the tag system, see [the tags page](https://minecraft.wiki/w/Tag) on the Minecraft Wiki.
 
 > [!NOTE]
-> If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags (see [Setting Food Values](Setting-Food-Values)). Tags are still used as a fallback for any food that doesn't have a value.
+> If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags (see [Setting Food Values](Setting-Food-Values)). Tags are still used as a fallback for any food that doesn't have a food value.
 
 ## Directory
 
@@ -33,7 +33,7 @@ The `replace` value dictates whether you're just adding items to a tag or comple
 }
 ```
 
-You can put multiple values here, each must be separated by commas:
+You can list multiple values here, separated by commas:
 
 ```json
 {
@@ -55,7 +55,6 @@ If you want to **remove** items from a tag, Forge provides an additional `remove
 ```
 
 You can verify that you've properly added the item to the group by looking at the item's tooltip, where it will list the food groups it belongs to.
-
 
 ## Special Tags
 
