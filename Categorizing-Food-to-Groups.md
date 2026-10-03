@@ -5,7 +5,7 @@ This page explains how to assign foods to food groups using item tags.
 Food classification into groups is done through item tags. Each food group has an item tag named `diet:[group-name]`, and any item in that tag belongs to that food group. For a general overview of the tag system, see [the tags page](https://minecraft.wiki/w/Tag) on the Minecraft Wiki.
 
 > [!NOTE]
-> If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags. Tags are still used as a fallback for any food that doesn't have a value.
+> If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags (see [Setting Food Values](Setting-Food-Values)). Tags are still used as a fallback for any food that doesn't have a value.
 
 ## Directory
 

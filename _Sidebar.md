@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Customizing Food Groups](Customizing-Food-Groups)
 - [Categorizing Food to Groups](Categorizing-Food-to-Groups)
+- [Setting Food Values](Setting-Food-Values)
 - [Customizing Diet Suites](Customizing-Diet-Suites)
 - [Example Datapack](Example-Datapack)

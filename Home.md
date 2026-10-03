@@ -10,6 +10,7 @@ This fork was created to add some additional clarity, balance, and quality of li
 
 - [Customizing Food Groups](Customizing-Food-Groups) explains how to create and customize food groups.
 - [Categorizing Food to Groups](Categorizing-Food-to-Groups) explains how to assign foods to food groups using tags.
+- [Setting Food Values](Setting-Food-Values) explains how to set specific food group values for individual foods.
 - [Customizing Diet Suites](Customizing-Diet-Suites) explains how to create and customize diet suites and they effects they provide.
 - [Example Datapack](Example-Datapack) reviews an example datapack that adds a new food group, adds it to the default diet suite, and assigns a food to it.
 
