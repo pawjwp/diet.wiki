@@ -24,7 +24,7 @@ pack.mcmeta
 > [!NOTE]
 > **Why are there two folders for *diet* and *diet_example*?**
 >
-> The namespace used for this datapack is `diet_example`. The `diet_example` folder has a sub-folder called `diet` which houses the `groups` and `suites` folder. This is the custom data that is specifically for A Balanced Diet. On the other hand, the `diet` folder that houses the `tags` folder is using the name as a separate namespace for the purposes of adding item tags, which are read by vanilla.
+> The namespace used for this datapack is `diet_example`. The `diet_example` folder has a sub-folder called `diet` which houses the `groups` and `suites` folders. This is the custom data that is specifically for A Balanced Diet. On the other hand, the `diet` folder that houses the `tags` folder is using the name as a separate namespace for the purposes of adding item tags, which are read by vanilla.
 
 ## New Food Group
 

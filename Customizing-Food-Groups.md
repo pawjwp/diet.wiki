@@ -7,7 +7,7 @@ Food groups are ways that players can categorize and differentiate the different
 Groups are completely customizable through datapacks, allowing users complete control over which food groups are available and how many are tracked. If you are unfamiliar with datapacks, see [Using Datapacks](Home#using-datapacks) first.
 
 > [!TIP]
-> If using the [Built-in Food Groups](#built-in-food-groups) without changes, this step can be skipped and [Customizing Diet Suites](Customizing-Diet-Suites) can be read instead.
+> If using the [Built-in Food Groups](#built-in-food-groups) without changes, you can skip this page and go straight to [Customizing Diet Suites](Customizing-Diet-Suites).
 
 > [!WARNING]
 > Creating a food group will not automatically make it appear in-game. Food groups need to be assigned to a diet suite (see [Customizing Diet Suites](Customizing-Diet-Suites)) first and only then will appear when a player has that particular suite of food groups.
@@ -51,7 +51,7 @@ The food group's `.json` file includes a top-level JSON object that holds variou
 
 This file specifies these properties for the group:
 - The icon is a `minecraft:diamond` item
-- The group's color is white(`#ffffff`)
+- The group's color is white (`#ffffff`)
 - The order is `5`, which will make it appear after most food groups
 - The default value is 25% (`0.25`)
 - The gain multiplier is `2.0`, so players gain twice as much from eating foods in this food group
@@ -80,7 +80,7 @@ The default food groups have built-in translations provided, but custom food gro
 
 The key is: `groups.diet.[group-name].name`.
 
-Example translation entry:
+Example translation key:
 
 ```json
 "groups.diet.grains.name": "Grains"
@@ -88,7 +88,7 @@ Example translation entry:
 
 A group description can be added using the key `groups.diet.[group-name].tooltip`. If present, the description will show above the list of effects when hovering over the food group's bar in the Diet GUI.
 
-These entries need to be placed in the localization files of a custom resource pack. For further information about creating a resource pack, please refer to [this guide](https://minecraft.wiki/w/Tutorials/Creating_a_resource_pack) on the Minecraft Wiki.
+These entries need to be placed in the localization files of a custom resource pack. For further information about creating a resource pack, please refer to [this guide](https://minecraft.wiki/w/Tutorial:Creating_a_resource_pack) on the Minecraft Wiki.
 
 ## Built-in Food Groups
 

@@ -117,7 +117,7 @@ List of vanilla Minecraft entity attribute names:
 
 ### Status Effects
 
-A status effect represents a status effect applied to an entity.
+A status effect entry is the status effect applied to an entity.
 
 ```json
 {
@@ -294,7 +294,7 @@ This is the built-in diet suite that is configured by default, aptly named `buil
       "status_effects": [
         {
           "name": "minecraft:hunger",
-          "power": 3
+          "power": 2
         }
       ],
       "conditions": [

@@ -1,8 +1,27 @@
 Welcome to the wiki for A Balanced Diet!
 
+A Balanced Diet is a fork of the [Diet](https://github.com/illusivesoulworks/diet) mod, which facilitates the creation and management of dietary food groups in Minecraft. The mod is highly configurable; users and modpack developers can define their own food groups, classifications, diet effects, notifications, etc. A Balanced Diet can be downloaded on [Modrinth](https://modrinth.com/project/a-balanced-diet) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/a-balanced-diet).
+
+Food groups are custom dietary groups that represent the types of food that you have eaten. Each group has a value ranging between 0% and 100% depending on how much of that particular category that a player has eaten. These values increase depending on what types of food a player eats and every group gradually decays when the player uses up their hunger bar. Dietary effects are custom rewards or penalties applied to players based on certain, configurable food group values.
+
+This fork was created to add some additional clarity, balance, and quality of life features. These new features are almost entirely optional and data-driven, and include a [notification system](Customizing-Diet-Suites#notifications) for crossing specified thresholds, [quality overlays](Customizing-Diet-Suites#quality) to the diet bars that show what thresholds start providing positive or negative effects, and [per-food nutrition](Setting-Food-Values) definition.
+
+## Pages
+
+- [Customizing Food Groups](Customizing-Food-Groups) explains how to create and customize food groups.
+- [Categorizing Food to Groups](Categorizing-Food-to-Groups) explains how to assign foods to food groups using tags.
+- [Customizing Diet Suites](Customizing-Diet-Suites) explains how to create and customize diet suites and they effects they provide.
+- [Example Datapack](Example-Datapack) reviews an example datapack that adds a new food group, adds it to the default diet suite, and assigns a food to it.
+
+## Support
+
+Please report all bugs, issues, and feature requests using the issue tracker on the mod's [GitHub](https://github.com/pawjwp/diet/issues) page. Please do not make issues on the original mod's GitHub page for features only present in this fork.
+
+If preferred, I am active in the [Discord](https://discord.gg/4en3SpWtJg) server for my current modpack, [Desolate Planet](https://modrinth.com/modpack/desolate-planet/). Feel free to ping me there and I should respond when able.
+
 ## Using Datapacks
 
-A Balanced Diet is configured through data files, managed with food group, diet suite, and item tag files, loaded with a datapack. If you are already familiar with datapacks, I recommend skipping to one of the pages above. If you are unfamiliar with datapacks, the information below will be necessary to configure A Balanced Diet.
+A Balanced Diet is configured through data files, loaded with a datapack. If you are already familiar with datapacks, I recommend skipping to one of the [pages](#pages) above. If you are unfamiliar with datapacks, the information below will be necessary to configure datapacks for A Balanced Diet.
 
 For information not covered on this page, I recommend reviewing [the datapacks page](https://minecraft.wiki/w/Data_pack) and [this tutorial](https://minecraft.wiki/w/Tutorial:Creating_a_data_pack) on the Minecraft Wiki.
 

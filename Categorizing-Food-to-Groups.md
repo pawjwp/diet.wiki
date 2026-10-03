@@ -7,7 +7,7 @@ Food classification into groups is done through item tags. Each food group has a
 > [!NOTE]
 > If the `enableDataFoodValues` option is enabled in the server config, per-food values take priority over tags. Tags are still used as a fallback for any food that doesn't have a value.
 
-## File Structure
+## Directory
 
 Tag files are `.json` files located in the `data/diet/tags/items/` folder of a datapack. For help creating a datapack, see [Using Datapacks](Home#using-datapacks).
 
@@ -15,7 +15,7 @@ The file name must match the ID of the food group. For example, you would add it
 
 ## Example
 
-In the file you've created, copy this text:
+In the tag file you've created, copy this text:
 
 ```json
 {
@@ -24,7 +24,7 @@ In the file you've created, copy this text:
 }
 ```
 
-This is the tag file. `replace` dictates whether you're just adding tags or completely overriding them. I recommend leaving this `false` unless you know what you're doing. `values` is where you list all of the items that you want to add to the group. For example, if you'd like to add an item called `"examplemod:pizza"`:
+The `replace` value dictates whether you're just adding items to a tag or completely overriding the tag with new items. I recommend leaving this `false` unless you know what you're doing. `values` is where you list all of the items that you want to add to the group. For example, if you'd like to add an item called `"examplemod:pizza"`:
 
 ```json
 {
@@ -33,7 +33,7 @@ This is the tag file. `replace` dictates whether you're just adding tags or comp
 }
 ```
 
-You can put as many values as you want here, but they must all be comma separated inside the brackets. Like so:
+You can put multiple values here, each must be separated by commas:
 
 ```json
 {
