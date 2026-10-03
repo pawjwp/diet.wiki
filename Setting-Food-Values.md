@@ -24,12 +24,15 @@ The file name for a food value file can be anything, but the built-in files are 
 
 The food values `.json` file includes a top-level JSON object which holds two potential fields.
 
-| Field     | Type    | Default | Required | Description                                                                                            |
-|-----------|---------|---------|----------|--------------------------------------------------------------------------------------------------------|
-| `replace` | boolean | `false` | No       | If true, food values from all files loaded before this one are removed. See [Load Order](#load-order). |
-| `values`  | object  | `{}`    | No       | The foods to set values for (see below).                                                               |
+| Field     | Type    | Default | Required | Description                                                                                                                        |
+|-----------|---------|---------|----------|------------------------------------------------------------------------------------------------------------------------------------|
+| `replace` | boolean | `false` | No       | If true, this file will replace the same file in lower priority datapacks instead of adding to it (see [Load Order](#load-order)). |
+| `values`  | object  | `{}`    | No       | The foods to set values for (see below).                                                                                           |
 
-Each key in `values` is either an item's registry name (like `"minecraft:apple"`) or an item tag starting with `#` (like `"#examplemod:legumes"`). Each key's value is an object that maps food group IDs to how much that food group increases.
+Each key in `values` is either an item's registry name (like `"minecraft:apple"`) or an item tag (like `"#examplemod:legumes"`). Each key's value is an object that maps food group IDs to how much that food group increases.
+
+> [!WARNING]
+> If any part of a food values file has an error, the whole file is skipped and the error is printed to the log.
 
 ## Example
 
@@ -59,9 +62,9 @@ This file defines these food values:
 
 ## Load Order
 
-Food value files in the `diet` namespace (including all built-in files) load first. All other namespaces load after them, sorted by file path. If the same food is listed in multiple files, the value from the file that loads last is used.
+Food value files are loaded similarly to vanilla tags. The same file in multiple datapacks will be merged, in order of priority. Setting `replace` to `true` discards any versions of that file from lower priority datapacks, so only the files loaded later are used.
 
-This means datapacks can change the values of any built-in foods by listing those foods in a file in its own namespace. Alternatively, all of the built-in food values can be removed by setting `replace` to `true` in the first file of a different namespace so only its own values are used.
+If an item is found in multiple files, the values in the highest priority datapack are used. An item entry takes priority over that same item included in a tag.
 
 ## Built-in Food Values
 
